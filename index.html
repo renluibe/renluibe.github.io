@@ -41,6 +41,15 @@
           aiTextbookCommitteeZh.textContent='“AI+”管理教材委员会委员。';
           zhList.insertBefore(aiTextbookCommitteeZh,zhList.children[4]||null);
         }
+        var youthBoardText='《合肥工业大学学报》《能源研究与管理》青年编委。';
+        if(zhList && !zhList.textContent.includes(youthBoardText)){
+          var boardItem=Array.from(zhList.querySelectorAll('li')).find(function(li){return li.textContent.includes('Editorial Board Member');});
+          if(boardItem){
+            var youthBoardItem=doc.createElement('li');
+            youthBoardItem.textContent=youthBoardText;
+            boardItem.insertAdjacentElement('afterend',youthBoardItem);
+          }
+        }
         if(zhList && zhList.textContent.indexOf('Research Policy')===-1){zhList.insertAdjacentHTML('beforeend',serviceZhHtml);}
         if(zhList && zhList.textContent.indexOf('北京物资学院校外评审专家')===-1){zhList.insertAdjacentHTML('beforeend',externalReviewZhHtml);}
         if(zhList && zhList.textContent.indexOf('国家税务总局、国家数据局、财政部科学研究院、交通运输部、中国信息通信研究院、北京市经信委')===-1){zhList.insertAdjacentHTML('beforeend',governmentReviewZhHtml);}
