@@ -323,24 +323,24 @@
         }
       }
       function appendNewProject(doc){
+        function addProject(list, anchor, title, position){
+          if(!list || list.textContent.includes(title)) return;
+          var item=Array.from(list.querySelectorAll('li')).find(function(li){
+            return li.textContent.trim().startsWith(anchor);
+          });
+          if(!item) return;
+          var project=doc.createElement('li');
+          project.textContent=title;
+          item.insertAdjacentElement(position,project);
+        }
         var zhList=doc.querySelector('section#projects ul.project-list.lang-zh');
-        if(zhList && zhList.textContent.indexOf('生成式人工智能赋能《运营与供应链管理》课程')===-1){
-          var moeProject=Array.from(zhList.querySelectorAll('li')).find(function(li){return li.textContent.indexOf('基于风险价值的企业运营与定价联合决策研究')!==-1;});
-          if(moeProject){
-            var newProject=doc.createElement('li');
-            newProject.textContent='北京市高等教育学会面上项目：“生成式人工智能赋能《运营与供应链管理》课程‘问题—建模—决策’教学模式重构与真实能力评价研究”。';
-            moeProject.insertAdjacentElement('afterend',newProject);
-          }
-        }
         var enList=doc.querySelector('section#projects ul.project-list.lang-en');
-        if(enList && enList.textContent.indexOf('Generative AI-Enabled Redesign')===-1){
-          var moeProjectEn=Array.from(enList.querySelectorAll('li')).find(function(li){return li.textContent.indexOf('Ministry of Education Humanities and Social Sciences Foundation')!==-1;});
-          if(moeProjectEn){
-            var newProjectEn=doc.createElement('li');
-            newProjectEn.textContent='Beijing Association of Higher Education General Research Project: Generative AI-Enabled Redesign of the “Problem–Modeling–Decision” Teaching Model and Authentic Competency Assessment in Operations and Supply Chain Management.';
-            moeProjectEn.insertAdjacentElement('afterend',newProjectEn);
-          }
-        }
+        addProject(zhList,'北京市自然科学基金：','北京市自然科学基金面上项目：“超大城市即时服务中结构化偏好的稳健识别、在线更新与交互式学习”（管理科学）。','beforebegin');
+        addProject(enList,'Beijing Natural Science Foundation:','Beijing Natural Science Foundation General Program: Robust identification, online updating, and interactive learning of structured preferences in megacity on-demand services.','beforebegin');
+        addProject(zhList,'北京市社会科学基金：','北京市社会科学基金后期资助项目：“数智驱动的管理决策理论与应用”（管理学）。','beforebegin');
+        addProject(enList,'Beijing Social Science Foundation:','Beijing Social Science Foundation Late-Stage Funding Program: Data- and AI-driven managerial decision-making: Theory and applications.','beforebegin');
+        addProject(zhList,'教育部人文社会科学基金：','北京市高等教育学会面上项目：“生成式人工智能赋能《运营与供应链管理》课程‘问题—建模—决策’教学模式重构与真实能力评价研究”。','afterend');
+        addProject(enList,'Ministry of Education Humanities and Social Sciences Foundation:','Beijing Association of Higher Education General Research Project: Generative AI-Enabled Redesign of the “Problem–Modeling–Decision” Teaching Model and Authentic Competency Assessment in Operations and Supply Chain Management.','afterend');
       }
       function updateBooks(doc){
         var zhList=doc.querySelector('section#books ul.book-list.lang-zh');
